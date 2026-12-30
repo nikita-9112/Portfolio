@@ -43,10 +43,15 @@ function App() {
     toggleMenu,
     navigateToSection,
     step,
+    navigateToSlide
   } = useSlideNavigation();
 
   const section = sections[activePage];
   const current = section.slides[activeSlide];
+
+console.log("All Project Slides:", sections[3].slides);
+console.log(sections[3].slides.length);
+console.log(sections[3].slides[0].title);
 
   const CurrentPage = pageComponents[activePage];
 
@@ -141,6 +146,7 @@ function App() {
         activePage={activePage}
         activeSlide={activeSlide}
         step={step}
+        navigateToSlide={navigateToSlide}
       />
     </main>
   );

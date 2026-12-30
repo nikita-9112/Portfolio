@@ -925,3 +925,229 @@ a {
     height: 260px;
   }
 }
+
+
+/* ================================
+   PROJECT NAVIGATION INDICATORS
+================================ */
+
+.project-navigation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  min-width: 150px;
+}
+
+.project-navigation-label {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.project-indicators {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.project-indicator {
+  width: 22px;
+  height: 5px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: #e4e6ed;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.project-indicator:hover {
+  background: var(--pink);
+  transform: scaleY(1.5);
+}
+
+.project-indicator.active {
+  width: 38px;
+  background: var(--pink-dark);
+  box-shadow: 0 2px 8px rgba(217, 121, 168, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .project-navigation {
+    min-width: 120px;
+  }
+
+  .project-indicators {
+    gap: 6px;
+  }
+
+  .project-indicator {
+    width: 16px;
+  }
+
+  .project-indicator.active {
+    width: 28px;
+  }
+}
+
+
+
+/* Project Preview Loading */
+
+.preview-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #ffffff;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.preview-loader {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #f1e5ed;
+  border-top-color: var(--pink-dark);
+  border-radius: 50%;
+  animation: previewSpin 0.8s linear infinite;
+}
+
+@keyframes previewSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+/* Premium Project Preview Hover */
+
+.project-preview-wrapper {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.project-preview-wrapper:hover {
+  transform: translateY(-7px);
+  border-color: rgba(217, 121, 168, 0.35);
+  box-shadow: 0 28px 65px rgba(32, 41, 67, 0.17);
+}
+
+.project-browser-bar {
+  transition: background 0.3s ease;
+}
+
+.project-preview-wrapper:hover .project-browser-bar {
+  background: #faf8fb;
+}
+
+.project-browser-bar > svg {
+  transition: transform 0.3s ease;
+}
+
+.project-preview-wrapper:hover .project-browser-bar > svg {
+  transform: translate(2px, -2px);
+}
+
+.preview-visit-button {
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.preview-visit-button:hover {
+  background: var(--pink-dark);
+}
+
+
+
+/* Project Preview Fallback */
+
+.preview-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(233,154,189,0.13), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(131,183,232,0.14), transparent 40%),
+    #ffffff;
+}
+
+.fallback-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: #fbedf4;
+  color: var(--pink-dark);
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+
+.fallback-eyebrow {
+  color: var(--pink-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.preview-fallback h3 {
+  margin: 10px 0;
+  color: var(--navy);
+  font-size: 25px;
+}
+
+.preview-fallback p {
+  max-width: 320px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.fallback-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 15px;
+  padding: 12px 19px;
+  border-radius: 25px;
+  background: var(--navy);
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.fallback-button:hover {
+  background: var(--pink-dark);
+}
+
+.preview-loading small {
+  color: var(--muted);
+  font-size: 10px;
+}

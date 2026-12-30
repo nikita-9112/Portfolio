@@ -61,6 +61,21 @@ const animationVariants = {
       opacity: 0,
     }),
   },
+
+  fade: {
+    enter: {
+      opacity: 0,
+      scale: 0.95,
+    },
+    center: {
+      opacity: 1,
+      scale: 1,
+    },
+    exit: {
+      opacity: 0,
+      scale: 1.05,
+    },
+  },
 };
 
 export default function PageTransition({
@@ -69,12 +84,12 @@ export default function PageTransition({
   children,
 }) {
   const animation =
-    animationVariants[slide.animation] || animationVariants.slide;
+    animationVariants[slide?.animation] || animationVariants.slide;
 
   return (
     <AnimatePresence mode="wait" custom={direction}>
       <motion.div
-        key={`${slide.title}`}
+        key={slide.title}
         className="page-content"
         custom={direction}
         variants={animation}

@@ -56,9 +56,9 @@ export default function useSlideNavigation() {
     }, 750);
   }, []);
 
+  // Navigate to a section
   const navigateToSection = useCallback((index) => {
     if (index < 0 || index >= sections.length) return;
-
     if (wheelLock.current) return;
 
     const currentPage = positionRef.current.page;
@@ -80,6 +80,51 @@ export default function useSlideNavigation() {
     setDirection(moveDirection);
     setActivePage(index);
     setActiveSlide(0);
+    setMenuOpen(false);
+
+    setTimeout(() => {
+      wheelLock.current = false;
+    }, 750);
+  }, []);
+
+  // Navigate directly to a particular slide
+  const navigateToSlide = useCallback((pageIndex, slideIndex) => {
+    if (wheelLock.current) return;
+
+    if (
+      pageIndex < 0 ||
+      pageIndex >= sections.length ||
+      slideIndex < 0 ||
+      slideIndex >= sections[pageIndex].slides.length
+    ) {
+      return;
+    }
+
+    const current = positionRef.current;
+
+    if (
+      current.page === pageIndex &&
+      current.slide === slideIndex
+    ) {
+      return;
+    }
+
+    const moveDirection =
+      pageIndex > current.page ||
+      (pageIndex === current.page && slideIndex > current.slide)
+        ? 1
+        : -1;
+
+    wheelLock.current = true;
+
+    positionRef.current = {
+      page: pageIndex,
+      slide: slideIndex,
+    };
+
+    setDirection(moveDirection);
+    setActivePage(pageIndex);
+    setActiveSlide(slideIndex);
     setMenuOpen(false);
 
     setTimeout(() => {
@@ -186,5 +231,6 @@ export default function useSlideNavigation() {
     toggleMenu,
     step,
     navigateToSection,
+    navigateToSlide,
   };
 }
